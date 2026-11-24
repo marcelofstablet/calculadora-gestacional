@@ -1,188 +1,295 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de Idade Gestacional</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172033">
+<title>PDF Fácil — Criar e organizar PDFs</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#182230;--muted:#64748b;--line:#dbe2ea;--accent:#2563eb;--soft:#eff6ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
-main{max-width:760px;margin:28px auto;padding:0 16px 36px}
-h1{font-size:clamp(24px,4vw,32px);margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 20px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #1822300a}
-h2{font-size:19px;margin:0 0 14px}
-.tabs{display:flex;gap:8px;background:#e8edf5;padding:6px;border-radius:12px;margin:0 0 16px}
-.tab{flex:1;background:transparent;color:#475569;padding:12px 10px;border-radius:9px}
-.tab[aria-selected="true"]{background:#fff;color:var(--accent);box-shadow:0 1px 5px #18223018}
-.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-input{width:100%;padding:12px;border:1px solid #b9c5d3;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
-input:focus{outline:3px solid #2563eb22;border-color:var(--accent)}
-.date-entry{display:flex;gap:8px;align-items:center;position:relative}
-.date-entry input[type="text"]{min-width:0;flex:1}
-.calendar-btn{width:48px;height:46px;min-width:48px;padding:0;display:flex;align-items:center;justify-content:center;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:9px}
-.calendar-btn svg{width:22px;height:22px}
-.date-entry input[type="date"].calendar-native{position:absolute;right:0;top:0;width:48px;height:46px;margin:0;padding:0;opacity:0;cursor:pointer;z-index:2}
-.hint,.note{font-size:13px;color:var(--muted);margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-button{border:0;border-radius:10px;background:var(--accent);color:#fff;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
-button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
-.actions{margin-top:16px}
-.result{background:var(--soft);border:1px solid #d8e8ff;border-radius:12px;padding:16px;margin-top:16px}
-.result .k{font-size:13px;color:#49617f;font-weight:700}
-.result .v{font-size:26px;font-weight:800;margin-top:4px;color:#123b78}
-.result .small{font-size:14px;color:#49617f;margin-top:4px}
-.hidden{display:none!important}
-.tabpanel[hidden]{display:none}
-footer{font-size:12px;color:var(--muted);margin:18px 2px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:16px}main{margin-top:18px}}
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#687386;--line:#e1e6ef;--accent:#315ee8;--accent2:#eaf0ff;--danger:#c43b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:#172033;color:white;padding:22px 18px 18px}header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#c4ccda;font-size:13px}
+main{max-width:900px;margin:auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 3px 14px #1c2c4a08}
+h2{font-size:16px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px;line-height:1.45;margin:7px 0 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button,.filelabel{border:0;border-radius:12px;padding:12px 13px;font:600 14px inherit;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--accent);color:white}.secondary,.filelabel{background:var(--accent2);color:#2449bf}.neutral{background:#f0f2f6;color:#303b4e}.danger{background:#fff0f0;color:var(--danger)}
+input[type=file]{display:none}.filelabel{width:100%}
+#pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px;min-width:0;position:relative}
+.page-card.selected{outline:2px solid var(--accent);border-color:var(--accent)}
+.preview{width:100%;aspect-ratio:0.72;object-fit:contain;background:#f5f6f8;border-radius:7px;display:block}
+.page-meta{font-size:12px;color:var(--muted);margin:7px 1px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.page-controls button{min-height:36px;padding:6px;font-size:13px;border-radius:8px}
+.num{position:absolute;top:13px;left:13px;background:#172033dd;color:white;border-radius:7px;padding:4px 7px;font-size:11px}
+.empty{text-align:center;padding:26px 10px;color:var(--muted);border:1px dashed #cbd3e0;border-radius:12px}
+#status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 10px}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.progress{height:5px;background:#e8ecf3;border-radius:5px;overflow:hidden;margin-top:10px;display:none}.progress>div{height:100%;width:0;background:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 20px 24px}
+@media(min-width:650px){#pages{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+<header><h1>PDF Fácil</h1><p>Crie, junte, visualize e reorganize páginas pelo iPhone.</p></header>
 <main>
-<h1>Calculadora de Idade Gestacional</h1>
-<p class="sub">Escolha o método de cálculo na aba correspondente.</p>
-<div id="browserNotice" class="note" style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px">
-Se os botões não responderem, abra este arquivo diretamente no Safari ou Chrome (o visualizador de arquivos/anexos pode não executar JavaScript).
-</div>
-
 <section class="panel">
-<div class="field">
-<label for="refDate">Calcular idade gestacional em:</label>
-<div class="date-entry"><input type="text" id="refDate" inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" maxlength="10"><button class="calendar-btn" type="button" tabindex="-1" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
-</button><input type="date" class="calendar-native" id="refPicker" aria-label="Selecionar data de referência no calendário" title="Escolher no calendário"></div>
-<div class="hint">Digite no formato DD/MM/AAAA ou escolha pelo calendário ao lado.</div>
+<h2>1. Adicionar arquivos</h2>
+<div class="actions">
+<label class="filelabel">＋ PDFs<input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple></label>
+<label class="filelabel">▧ Fotos / imagens<input id="imageFiles" type="file" accept="image/*" multiple></label>
+<label class="filelabel">▤ Word / Excel / texto<input id="otherFiles" type="file" accept=".docx,.xlsx,.xls,.csv,.txt,.html,.htm,.rtf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/csv,text/html" multiple></label>
+<button class="neutral" id="clearBtn">Limpar tudo</button>
+<button class="neutral" id="selectAllBtn">Atualizar visualização</button>
 </div>
+<p class="sub">Adicione PDFs, fotos, documentos Word (.docx), planilhas Excel (.xlsx/.xls), CSV, TXT ou HTML. Cada arquivo será convertido em páginas para entrar na organização e no PDF final. A ordem dos quadros será a ordem do PDF final.</p>
+<div id="status" role="status">Nenhum arquivo adicionado.</div>
+<div class="progress" id="progress"><div id="bar"></div></div>
 </section>
-
 <section class="panel">
-<div class="tabs" role="tablist" aria-label="Método de cálculo">
-<button class="tab" id="tab-fum" role="tab" aria-selected="true" aria-controls="panel-fum" type="button">Por FUM</button>
-<button class="tab" id="tab-eco" role="tab" aria-selected="false" aria-controls="panel-eco" type="button">Por ECO</button>
-</div>
-
-<div id="panel-fum" class="tabpanel" role="tabpanel" aria-labelledby="tab-fum">
-<h2>Idade gestacional pela FUM / DUM</h2>
-<div class="field">
-<label for="fum">Data da última menstruação</label>
-<div class="date-entry"><input type="text" id="fum" inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" maxlength="10"><button class="calendar-btn" type="button" tabindex="-1" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
-</button><input type="date" class="calendar-native" id="fumPicker" aria-label="Selecionar FUM no calendário" title="Escolher no calendário"></div>
-</div>
-<div class="actions"><button type="button" id="calcFum">Calcular pela FUM</button></div>
-<div id="fumOut" class="hidden" aria-live="polite"></div>
-</div>
-
-<div id="panel-eco" class="tabpanel" role="tabpanel" aria-labelledby="tab-eco" hidden>
-<h2>Idade gestacional pela ecografia</h2>
-<p class="note">Informe a idade gestacional descrita no laudo e a data em que a ecografia foi realizada.</p>
-<div class="grid">
-<div class="field">
-<label for="ecoDate">Data da ecografia</label>
-<div class="date-entry"><input type="text" id="ecoDate" inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" maxlength="10"><button class="calendar-btn" type="button" tabindex="-1" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
-</button><input type="date" class="calendar-native" id="ecoPicker" aria-label="Selecionar data da ecografia no calendário" title="Escolher no calendário"></div>
-</div>
-<div class="field">
-<label for="ecoWeeks">Semanas na ECO</label>
-<input type="number" id="ecoWeeks" min="0" max="45" step="1" placeholder="Ex.: 12">
-</div>
-<div class="field">
-<label for="ecoDays">Dias adicionais</label>
-<input type="number" id="ecoDays" min="0" max="6" step="1" value="0">
-<div class="hint">Ex.: 12 semanas e 3 dias.</div>
-</div>
-</div>
-<div class="actions"><button type="button" id="calcEco">Calcular pela ECO</button></div>
-<div id="ecoOut" class="hidden" aria-live="polite"></div>
-</div>
+<div class="row"><h2 style="margin:0">2. Organizar páginas</h2><span id="count" style="text-align:right;color:var(--muted);font-size:12px">0 páginas</span></div>
+<p class="sub">Use as setas para mover uma página. Também é possível arrastar os quadros para mudar a ordem. No iPhone, as setas são a opção mais precisa.</p>
+<div id="pages"><div class="empty" style="grid-column:1/-1">Suas páginas aparecerão aqui após adicionar arquivos.</div></div>
 </section>
-
-<footer><strong>Nota clínica:</strong> a datação obstétrica deve considerar a confiabilidade da FUM, a regularidade do ciclo e a ecografia mais precoce adequada. A ecografia tardia tem menor precisão para datar a gestação. Esta ferramenta é um apoio de cálculo e não substitui avaliação obstétrica nem protocolos locais.</footer>
+<section class="panel">
+<h2>3. Criar PDF final</h2>
+<label class="sub" for="filename">Nome do arquivo</label>
+<input class="field" id="filename" value="documento-organizado" maxlength="80">
+<div class="actions" style="grid-template-columns:1fr">
+<button class="primary" id="exportBtn">Gerar PDF para download</button>
+</div>
+<p class="sub">O arquivo será gerado e o navegador tentará baixá-lo diretamente. Se o Safari não iniciar o download automaticamente, aparecerá abaixo um botão para baixar novamente.</p>
+</section>
 </main>
+<footer>Processamento realizado no próprio navegador. Seus documentos não são enviados para um servidor.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-const $ = id => document.getElementById(id);
-const DAY=86400000;
-function parseDate(value){
- if(!value)return null;
- const v=value.trim(); let y,m,d;
- if(/^\d{2}\/\d{2}\/\d{4}$/.test(v)){[d,m,y]=v.split('/').map(Number)}
- else if(/^\d{4}-\d{2}-\d{2}$/.test(v)){[y,m,d]=v.split('-').map(Number)}
- else return null;
- const date=new Date(Date.UTC(y,m-1,d));
- if(date.getUTCFullYear()!==y||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return null;
- return date;
-}
-function toISO(date){return `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,'0')}-${String(date.getUTCDate()).padStart(2,'0')}`}
-function toBR(iso){if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`}
-function attachDateInput(textId,pickerId){
- const text=$(textId),picker=$(pickerId);
- text.addEventListener('input',()=>{
-  const digits=text.value.replace(/\D/g,'').slice(0,8);
-  if(digits.length>4)text.value=digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4);
-  else if(digits.length>2)text.value=digits.slice(0,2)+'/'+digits.slice(2);
-  else text.value=digits;
-  const parsed=parseDate(text.value);picker.value=parsed?toISO(parsed):'';
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const pdfInput=$('pdfFiles'), imageInput=$('imageFiles'), pagesEl=$('pages');
+let pages=[], finalBlob=null, finalUrl=null, dragIndex=null;
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const say=t=>$('status').textContent=t;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ $('count').textContent=pages.length+' '+(pages.length===1?'página':'páginas');
+ if(!pages.length){pagesEl.innerHTML='<div class="empty" style="grid-column:1/-1">Suas páginas aparecerão aqui após adicionar arquivos.</div>';return;}
+ pagesEl.innerHTML=pages.map((p,i)=>`<article class="page-card" draggable="true" data-i="${i}">
+ <span class="num">${i+1}</span><img class="preview" src="${p.thumb}" alt="Prévia da página ${i+1}">
+ <div class="page-meta" title="${esc(p.source)}">${esc(p.source)} · ${p.kind==='pdf'?'PDF':'imagem'}</div>
+ <div class="page-controls">
+ <button class="neutral" data-act="first" title="Mover para o início" ${i===0?'disabled':''}>⇤</button>
+ <button class="neutral" data-act="left" title="Mover para esquerda" ${i===0?'disabled':''}>←</button>
+ <button class="neutral" data-act="right" title="Mover para direita" ${i===pages.length-1?'disabled':''}>→</button>
+ <button class="danger" data-act="remove" title="Excluir página">✕</button>
+ </div></article>`).join('');
+ pagesEl.querySelectorAll('.page-card').forEach(card=>{
+  card.addEventListener('dragstart',e=>{dragIndex=+card.dataset.i;e.dataTransfer.effectAllowed='move';});
+  card.addEventListener('dragover',e=>{e.preventDefault();});
+  card.addEventListener('drop',e=>{e.preventDefault();const to=+card.dataset.i;if(dragIndex!==null&&dragIndex!==to){const [it]=pages.splice(dragIndex,1);pages.splice(to,0,it);render();say('Ordem das páginas atualizada.');}dragIndex=null;});
+  card.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   const i=+card.dataset.i,act=b.dataset.act;
+   if(act==='remove')pages.splice(i,1);
+   else if(act==='first'){const [x]=pages.splice(i,1);pages.unshift(x);}
+   else if(act==='left'&&i>0){[pages[i-1],pages[i]]=[pages[i],pages[i-1]];}
+   else if(act==='right'&&i<pages.length-1){[pages[i+1],pages[i]]=[pages[i],pages[i+1]];}
+   finalBlob=null;render();say('Ordem atualizada.');
+  }));
  });
- picker.addEventListener('change',()=>{text.value=toBR(picker.value)});
 }
-function addDays(date,n){return new Date(date.getTime()+n*DAY)}
-function diffDays(a,b){return Math.round((b-a)/DAY)}
-function fmt(date){return new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC'}).format(date)}
-function gaText(days){return `${Math.floor(days/7)} semanas e ${days%7} dias`}
-function referenceDate(){
- const ref=parseDate($('refDate').value);
- if(!ref)alert('Informe uma data válida no formato DD/MM/AAAA ou escolha no calendário.')
- return ref;
+function setProgress(v){$('progress').style.display='block';$('bar').style.width=v+'%';if(v>=100)setTimeout(()=>$('progress').style.display='none',500);}
+async function renderPdfPage(bytes, pageNo){
+ const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+ const page=await doc.getPage(pageNo), vp=page.getViewport({scale:0.42});
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+ await page.render({canvasContext:ctx,viewport:vp}).promise;
+ const thumb=canvas.toDataURL('image/jpeg',.72);
+ return {kind:'pdf',bytes:bytes.slice(),pageNo,thumb,source:''};
 }
-function showResult(target,method,days,edd){
- target.innerHTML=`<div class="result">
- <div class="k">Idade gestacional ${method}</div>
- <div class="v">${gaText(days)}</div>
- <div class="small">${days} dias de gestação na data de referência (${fmt(parseDate($('refDate').value))})</div>
- <div class="k" style="margin-top:14px">Data provável do parto (DPP)</div>
- <div class="v" style="font-size:23px">${fmt(edd)}</div>
- <div class="small">Estimativa calculada para 40 semanas.</div>
- </div>`;
- target.classList.remove('hidden');
-}
-$('calcFum').addEventListener('click',()=>{
- const fum=parseDate($('fum').value),ref=referenceDate();
- if(!fum||!ref){alert('Informe a FUM e a data de referência.');return}
- const days=diffDays(fum,ref);
- if(days<0){alert('A FUM não pode ser posterior à data de referência.');return}
- showResult($('fumOut'),'pela FUM',days,addDays(fum,280));
+pdfInput.addEventListener('change',async()=>{
+ const files=[...pdfInput.files];pdfInput.value='';
+ if(!files.length)return;
+ try{
+  for(let n=0;n<files.length;n++){
+   const f=files[n];say('Lendo '+f.name+'…');setProgress(Math.round(n/files.length*100));
+   const bytes=new Uint8Array(await f.arrayBuffer());
+   const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+   for(let i=1;i<=doc.numPages;i++){const p=await renderPdfPage(bytes,i);p.source=f.name;pages.push(p);}
+  }
+  render();say(files.length+' arquivo(s) PDF adicionado(s). '+pages.length+' páginas no total.');setProgress(100);finalBlob=null;
+ }catch(e){console.error(e);say('Não foi possível abrir um PDF. Verifique se o arquivo não está protegido ou danificado.');}
 });
-$('calcEco').addEventListener('click',()=>{
- const date=parseDate($('ecoDate').value),ref=referenceDate();
- const weeks=$('ecoWeeks').value,daysExtra=Number($('ecoDays').value||0);
- if(!date||weeks===''||!ref){alert('Informe a data da ECO, as semanas e a data de referência.');return}
- const w=Number(weeks);
- if(!Number.isInteger(w)||w<0||w>45||!Number.isInteger(daysExtra)||daysExtra<0||daysExtra>6){alert('Confira as semanas e os dias informados na ECO.');return}
- if(date>ref){alert('A data da ECO não pode ser posterior à data de referência.');return}
- const elapsed=diffDays(date,ref),total=w*7+daysExtra+elapsed;
- showResult($('ecoOut'),'pela ECO',total,addDays(date,280-(w*7+daysExtra)));
+imageInput.addEventListener('change',async()=>{
+ const files=[...imageInput.files];imageInput.value='';if(!files.length)return;
+ for(const f of files){
+  try{
+   const data=new Uint8Array(await f.arrayBuffer()),url=URL.createObjectURL(f);
+   const img=new Image();img.src=url;await img.decode();
+   const canvas=document.createElement('canvas'),max=1800,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+   const thumb=canvas.toDataURL('image/jpeg',.72);
+   pages.push({kind:'image',bytes:data,mime:f.type||'image/jpeg',thumb,source:f.name});
+   URL.revokeObjectURL(url);
+  }catch(e){console.error(e);say('Não foi possível abrir a imagem '+f.name);}
+ }
+ render();say(files.length+' imagem(ns) adicionada(s).');finalBlob=null;
 });
-function selectTab(which){
- const fum=which==='fum';
- $('tab-fum').setAttribute('aria-selected',String(fum));
- $('tab-eco').setAttribute('aria-selected',String(!fum));
- $('panel-fum').hidden=!fum;
- $('panel-eco').hidden=fum;
+
+const otherInput=$('otherFiles');
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function htmlToPageImages(contentHtml, sourceName){
+  if(!window.html2canvas) throw new Error('Biblioteca de conversão de documentos não carregou. Verifique a conexão com a internet.');
+  const wrapper=document.createElement('div');
+  wrapper.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:white;color:#111;padding:38px 44px;box-sizing:border-box;font:16px Arial,sans-serif;line-height:1.45;overflow-wrap:anywhere;';
+  wrapper.innerHTML='<style>h1,h2,h3{break-after:avoid}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #777;padding:5px;vertical-align:top}img{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:0 0 10px}*{box-sizing:border-box}</style>'+contentHtml;
+  document.body.appendChild(wrapper);
+  try{
+    // Divide documentos longos em folhas A4 verticais para preservar a legibilidade.
+    const pageHeight=1123, width=794;
+    const canvas=await html2canvas(wrapper,{scale:1.5,backgroundColor:'#ffffff',useCORS:true});
+    const result=[];
+    for(let top=0;top<canvas.height;top+=Math.round(pageHeight*1.5)){
+      const slice=document.createElement('canvas');
+      slice.width=canvas.width;
+      slice.height=Math.min(Math.round(pageHeight*1.5),canvas.height-top);
+      slice.getContext('2d').drawImage(canvas,0,top,canvas.width,slice.height,0,0,canvas.width,slice.height);
+      const dataUrl=slice.toDataURL('image/jpeg',0.88);
+      const blob=await (await fetch(dataUrl)).blob();
+      const bytes=new Uint8Array(await blob.arrayBuffer());
+      const thumbCanvas=document.createElement('canvas');
+      thumbCanvas.width=260;thumbCanvas.height=Math.round(260*slice.height/slice.width);
+      thumbCanvas.getContext('2d').drawImage(slice,0,0,thumbCanvas.width,thumbCanvas.height);
+      result.push({kind:'image',bytes,mime:'image/jpeg',thumb:thumbCanvas.toDataURL('image/jpeg',.7),source:sourceName});
+    }
+    return result;
+  }finally{wrapper.remove();}
 }
-$('tab-fum').addEventListener('click',()=>selectTab('fum'));
-$('tab-eco').addEventListener('click',()=>selectTab('eco'));
-attachDateInput('refDate','refPicker');
-attachDateInput('fum','fumPicker');
-attachDateInput('ecoDate','ecoPicker');
-const today=new Date();
-const todayISO=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-$('refDate').value=toBR(todayISO);
-$('refPicker').value=todayISO;
+otherInput.addEventListener('change',async()=>{
+  const files=[...otherInput.files];otherInput.value='';
+  if(!files.length)return;
+  try{
+    for(const f of files){
+      const ext=f.name.split('.').pop().toLowerCase();
+      say('Convertendo '+f.name+'…');
+      let content='';
+      if(ext==='docx'){
+        if(!window.mammoth)throw new Error('A biblioteca Word não carregou.');
+        const buffer=await f.arrayBuffer();
+        const converted=await mammoth.convertToHtml({arrayBuffer:buffer});
+        content=converted.value;
+      }else if(['xlsx','xls','csv'].includes(ext)){
+        if(!window.XLSX)throw new Error('A biblioteca Excel não carregou.');
+        const buffer=await f.arrayBuffer();
+        const workbook=XLSX.read(buffer,{type:'array'});
+        content=workbook.SheetNames.map(name=>'<h2>'+escapeHtml(name)+'</h2>'+XLSX.utils.sheet_to_html(workbook.Sheets[name])).join('<hr>');
+      }else if(['txt','rtf'].includes(ext)){
+        const text=await f.text();
+        content='<pre>'+escapeHtml(text.replace(/\\par[d]?/g,'\n').replace(/[{}\\]/g,''))+'</pre>';
+      }else if(['html','htm'].includes(ext)){
+        content=await f.text();
+      }else{
+        throw new Error('Formato não suportado: .'+ext+'. Use DOCX, XLSX, XLS, CSV, TXT ou HTML.');
+      }
+      const convertedPages=await htmlToPageImages(content,f.name);
+      pages.push(...convertedPages);
+    }
+    render();finalBlob=null;
+    say(files.length+' arquivo(s) convertido(s) e adicionado(s) à lista de páginas.');
+  }catch(e){
+    console.error(e);
+    say('Não foi possível converter o arquivo: '+(e.message||String(e)));
+  }
 });
+
+$('clearBtn').onclick=()=>{if(!confirm('Remover todas as páginas?'))return;pages=[];finalBlob=null;render();say('Tudo foi removido.');};
+$('selectAllBtn').onclick=()=>{render();say(pages.length+' páginas exibidas.');};
+async function buildPdf(){
+ if(!pages.length){say('Adicione pelo menos um PDF ou uma imagem.');return null;}
+ if(!window.PDFLib || !window.pdfjsLib) throw new Error('Bibliotecas PDF não carregaram. Verifique a conexão com a internet e recarregue a página.');
+ const {PDFDocument}=PDFLib,out=await PDFDocument.create();
+ for(let i=0;i<pages.length;i++){
+  const p=pages[i];say('Montando página '+(i+1)+' de '+pages.length+'…');setProgress(Math.round((i/pages.length)*100));
+  if(p.kind==='pdf'){
+   // Rasteriza a página com PDF.js. Isso evita falhas do pdf-lib com PDFs
+   // produzidos por scanners, formulários e alguns aplicativos móveis.
+   const task=pdfjsLib.getDocument({data:p.bytes.slice()});
+   const src=await task.promise;
+   const page=await src.getPage(p.pageNo);
+   let viewport=page.getViewport({scale:1});
+   const maxSide=2200, factor=Math.min(1.8,maxSide/Math.max(viewport.width,viewport.height));
+   viewport=page.getViewport({scale:factor});
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+   const ctx=canvas.getContext('2d',{alpha:false});
+   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   await page.render({canvasContext:ctx,viewport}).promise;
+   const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.92));
+   if(!jpg) throw new Error('Não foi possível converter a página '+(i+1)+' em imagem.');
+   const jpgBytes=new Uint8Array(await jpg.arrayBuffer());
+   const embedded=await out.embedJpg(jpgBytes);
+   const scale=72/96;
+   const pg=out.addPage([viewport.width*scale,viewport.height*scale]);
+   pg.drawImage(embedded,{x:0,y:0,width:viewport.width*scale,height:viewport.height*scale});
+   canvas.width=1;canvas.height=1;
+   await src.destroy();
+  }else{
+   let embedded;
+   if(p.mime==='image/png') embedded=await out.embedPng(p.bytes);
+   else embedded=await out.embedJpg(p.bytes);
+   const pg=out.addPage([embedded.width,embedded.height]);
+   pg.drawImage(embedded,{x:0,y:0,width:embedded.width,height:embedded.height});
+  }
+  await new Promise(resolve=>setTimeout(resolve,0));
+ }
+ const bytes=await out.save();setProgress(100);return new Blob([bytes],{type:'application/pdf'});
+}
+function outputName(){return (($('filename').value.trim()||'documento-organizado').replace(/\.pdf$/i,''))+'.pdf';}
+function prepareDownloadLink(){
+ if(finalUrl) URL.revokeObjectURL(finalUrl);
+ finalUrl=URL.createObjectURL(finalBlob);
+ let link=$('downloadPdfLink');
+ if(!link){
+  link=document.createElement('a');
+  link.id='downloadPdfLink';
+  link.className='filelabel';
+  link.style.marginTop='9px';
+  link.style.textDecoration='none';
+  link.style.display='none';
+  $('exportBtn').parentNode.insertAdjacentElement('afterend',link);
+ }
+ link.href=finalUrl;
+ link.download=outputName();
+ link.textContent='⬇ Baixar PDF';
+ link.style.display='flex';
+}
+$('exportBtn').onclick=async()=>{
+ const b=$('exportBtn');b.disabled=true;
+ try{
+  finalBlob=await buildPdf();
+  if(finalBlob){
+   prepareDownloadLink();
+   const link=$('downloadPdfLink');
+   say('PDF gerado. Iniciando o download…');
+   // Aciona o download do navegador; não abre a folha de compartilhamento do iOS.
+   link.click();
+  }
+ }catch(e){
+  console.error('Falha ao gerar PDF:',e);
+  say('Falha: '+(e && e.message ? e.message : String(e)));
+ }finally{b.disabled=false;}
+};
+})();
 </script>
 </body>
 </html>
